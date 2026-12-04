@@ -606,6 +606,12 @@ The plain link works on phones too: a phone or tablet starts in touch mode by it
 
 ![Phase 124g: six more faces](screenshots/p124g-faces.jpg)
 
+**Lyra on the stool (Phase 134).** At the Rite Lyra now sits on the stool, as in the book, instead of standing beside it: a seated picture made in code from her own painting, with the book's plain stool under her. In Kaelen's boots you kneel close at her stool and look at her throat; at the first beat his glass hand lies flat on her neck ("thumb along the line of the muscle"), then it pinches as the needle goes in.
+
+| Lyra on the stool | The glass hand flat on her neck | The needle at her throat |
+|---|---|---|
+| ![Seated](screenshots/p134-seated.jpg) | ![Flat](screenshots/p134-glass-flat.jpg) | ![Needle](screenshots/p134-needle.jpg) |
+
 **Kaelen's pinch (Phase 133).** In Kaelen's boots at the needle the two plain fists are gone. His right hand holds the needle at its eye between finger and thumb, the copper wire falling from it; his glass hand waits at her throat with the thumb held off the finger, and when you hold Use the glass thumb closes ("caught a pinch of skin ... with the glass thumb", Book One). Both the pixel hands and the sculpted hands of the 3D view have the pinch.
 
 | Before | Ready (the glass thumb off) | Pinching (Use held) | Sculpted hands, 3D view |

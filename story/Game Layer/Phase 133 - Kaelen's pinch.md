@@ -10,16 +10,16 @@ Book One, the full manuscript:
 - l. 3086: "caught a pinch of skin along the side of her throat under the shadow of her jaw with the glass thumb, drove the needle through it, brought it out, and drew the copper wire after it".
 - l. 3046: his hands shake (the game already shakes the props and the view by one pixel, hashed).
 
-So the glass hand does the pinching. The needle is in the other hand. That the needle is held in a pinch of the right hand is the game's reading: **[PROPOSED]**.
+So the glass hand does the pinching. The needle is in the other hand. That the needle is held in a pinch of the right hand is the game's reading, **ruled by the owner on 4 Dec** ("approve of 2").
 
 ## What changed
 
 In Kaelen's boots at the needle (the "pinch", "needle" and "blood" beats), both of his ordinary fists are gone:
 
 - **The right hand** holds the needle at its eye between finger and thumb. The needle runs from the pinch toward the glass hand, and the copper wire falls from the eye over the back of the hand.
-- **The glass hand** waits with its thumb held a finger's breadth off the finger. When the player holds Use ("Hold to pinch"), the thumb closes on the finger. It stays closed while the needle goes through and opens again once the blood comes. When it lets go is the game's choice, not the book's: **[PROPOSED]**.
-- The hands shake with the needle (one view pixel, hashed, MS l. 3046), so the needle stays in the pinch. The copper wire falling over the back of the right hand is **[PROPOSED]**.
-- The flat glass hand of l. 3076 (the "glass" beat, before the needle is picked up) is not drawn; the ordinary hands stay there.
+- **The glass hand** waits with its thumb held a finger's breadth off the finger. When the player holds Use ("Hold to pinch"), the thumb closes on the finger. It stays closed while the needle goes through and opens again once the blood comes. When it lets go is the game's choice, not the book's: **ruled by the owner, 4 Dec**.
+- The hands shake with the needle (one view pixel, hashed, MS l. 3046), so the needle stays in the pinch. The copper wire falling over the back of the right hand is the game's (ruled 4 Dec).
+- The flat glass hand of l. 3076 (the "glass" beat) was not drawn here; Phase 134 draws it.
 - Both forearms stop at the foot of the view. They no longer cross the stone bar under it.
 
 Both hand styles have the pose:
@@ -45,7 +45,7 @@ This uses the existing switch, "Hands in a hero's boots" (`GFX.heroHands`). No n
 
 ## Found on the way, not changed (for the owner)
 
-At the needle, Lyra stands beside the stool and the stool is empty. `js/rite43.js` stages her at the stool's place plus 0.35. In the book she is sitting on it, and in the game the needle points at her side, not her throat. A seated Lyra would need a sitting picture of her (her painting is standing), or the stool moved under her. This is a decision for the owner: whether to give her a seated picture.
+At the needle, Lyra stands beside the stool and the stool is empty. `js/rite43.js` stages her at the stool's place plus 0.35. In the book she is sitting on it, and in the game the needle points at her side, not her throat. A seated Lyra would need a sitting picture of her (her painting is standing), or the stool moved under her. This is a decision for the owner: whether to give her a seated picture. **Ruled 4 Dec: yes; built in Phase 134** (`story/Game Layer/Phase 134 - Lyra on the stool.md`).
 
 ## Review (4 Dec)
 

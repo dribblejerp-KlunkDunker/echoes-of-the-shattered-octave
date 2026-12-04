@@ -150,6 +150,23 @@ function verbatim(t, lines) {
         try { drawHUD(); } finally { cx.fillText = ft; }
         out.hudHero = seen.includes('Kaelen Vance') && !seen.some((t) => t.includes(G.player.name) || / sov\./.test(t)); out.hudSeen = seen.filter((t) => /Lv|Kaelen|sov/.test(t)).join(' | '); }
       const V = RITE43.V, cr0 = [T.ent('crane').x, T.ent('crane').y];
+      // 5d (Phase 134): Lyra on the stool, not beside it: her seated picture at the stool's place, the chair put away;
+      // shorter by the thighs at the same pixels to the unit; the stool's seat ends either side of her; the same twice
+      { const ly = T.ent('lyra'), st = T.ent('stool'), A = Engine.sprites.lyra, B = Engine.sprites.lyra_seated;
+        const again = SEATED134.make(A), same = !!B && again.data.length === B.data.length && again.data.every((c, i) => c === B.data[i]);
+        const P = Math.round(SEATED134.PAD * A.h / 160), seat = Math.round(SEATED134.CUT.hip * A.h / 160) + Math.round(SEATED134.LAP * A.h / 160 * 0.35);
+        const opaque = (x, y) => (B.data[y * B.w + x] >>> 24) >= 128;
+        out.seated = !!ly && ly.sprite === 'lyra_seated' && Math.hypot(ly.x - V.stool[0], ly.y - V.stool[1]) < 0.01 && !!st && st.hidden === true
+          && !!B && B.h < A.h && Math.abs(B.hs / B.h - (A.hs || 1) / A.h) < 1e-9 && B.w === A.w + 2 * P
+          && opaque(1, seat) && opaque(B.w - 2, seat) && !opaque(1, seat - 3) && same;
+        out.seatedSeen = ly && [ly.sprite, ly.x.toFixed(2), ly.y.toFixed(2), st && st.hidden, B && B.w + 'x' + B.h, same].join(' '); }
+      // 5e (Phase 134): at the "glass" beat the glass hand alone, laid flat at her neck (MS 3076); Kaelen on his knees,
+      // no standing legs drawn under the view (MS 3044)
+      { const st = BOOTS125.stats, was = GFX.heroHands; GFX.heroHands = true;
+        out.toGlass = T.beat('glass');
+        st.pinch = 0; st.ready = 0; st.rest = 0; st.fist = 0; render(); out.flatHand = [st.rest, st.pinch + st.ready, st.fist];
+        out.kneel = BOOTS125.kneeling() === true && BOOTS125.lowered() === true;
+        GFX.heroHands = was; }
       // 5: the pinch held too long
       out.toPinch = T.beat('pinch');
       out.hint = T.heard(/Hold to pinch\. Let go to drive the needle\./);
@@ -198,6 +215,8 @@ function verbatim(t, lines) {
     check(missN.length === 0 && needle.fortunate && needle.stage4 && needle.back && !needle.fuse, '4. the captions are MS 3044-3110 (missing ' + missN.join(',') + '); "I. Am. Fortunate."; Crane comes down and goes back up; stage 4; nothing of the fuse here');
     check(!!needle.sees && needle.sees.length === 0, '4. no card or message has Crane seeing (' + (needle.sees || []).join(' | ') + ')');
     check(needle.toPinch && needle.hint && needle.slip1 && needle.again && needle.pinched, '5. holding the pinch two seconds is a grey slip, "slow would look wrong"; after "Again" the same beat, r43 still 3');
+    check(needle.seated, '5d. Lyra on the stool (MS 3086): her seated picture at the stool\'s place, the vault\'s chair put away, shorter at the same scale, the stool\'s seat either side of her, the same twice (' + needle.seatedSeen + ')');
+    check(needle.toGlass && String(needle.flatHand) === '1,0,0' && needle.kneel, '5e. at the glass beat the glass hand alone, flat at her neck (MS 3076); Kaelen kneels: no standing legs (' + needle.flatHand + ', ' + needle.kneel + ')');
     check(String(needle.pinchFlat) === '1,1,0' && String(needle.pinchHeld) === '2,0,0' && needle.pinchLow && needle.pinchOrig, '5c. the needle held in a pinch of the right hand; the glass thumb held off the finger, then pinching while Use is held (MS 3076, 3086); no fist (' + needle.pinchFlat + ' / ' + needle.pinchHeld + ', lowered ' + needle.pinchLow + ', Original ' + needle.pinchOrig + ')');
     check(needle.toPegs && needle.toLook && needle.crouched && needle.slip2 && needle.slip3 && needle.plays && needle.done, '5. a move while Crane crouches a foot away is a slip, "Kaelen did not move."; after two slips the beat plays itself');
     check(needle.callingAfter && needle.slips >= 3 && needle.holdCard, '12. the Glass-Hand\'s line after the needle; p125b_slips counted; the Hold card follows');

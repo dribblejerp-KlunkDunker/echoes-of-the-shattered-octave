@@ -990,6 +990,9 @@ const BODY21 = (() => {
   }
   function drawLegs(ctx, look) {
     if (!set.feet || hiddenBody()) return false;
+    // (Phase 134) a hero on his knees (Kaelen at the needle, "knelt down on the boards in front of her stool") has no
+    // standing legs under the view: the boots and thighs drawn there stood between him and her lap
+    try { if (typeof BOOTS125 === 'object' && BOOTS125 && BOOTS125.kneeling && BOOTS125.kneeling()) return false; } catch (e) { /* none */ }
     const moving = WS.speed > 0.45 && !reduced();
     const frame = moving ? Math.floor(((WS.stride / 1.5) % 1) * 8) & 7 : -1;
     if (REC) { REC.legs = { look, moving, phase: (G.bobPhase || 0) / 2, run: WS.speed > 2.2 }; stats.drawn.feet++; return true; }   // true 3D: meshes (R3D pass, 11c)

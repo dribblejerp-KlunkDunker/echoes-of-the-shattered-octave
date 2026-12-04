@@ -364,7 +364,7 @@ const PAINTFOLK = (() => {
   // his staff hand and his belt knot are one dark mass at the waist), so from behind those three showed through the cloak
   // as three arms (the owner: "old harrow has 3 arms"). js/people25.js has a rig made for him by hand, lantern and staff
   // hung on their own arms, and he now keeps that one: the painting from the front, the hand-built sides and back.
-  const NEVER = new Set(['orla', 'cat', 'p31_seated', 'p17p_solenne', 'harrow']);     // seated in her chair, an animal, a map marker, a winged figure (her wings would be cut as limbs), Harrow (above)
+  const NEVER = new Set(['orla', 'cat', 'p31_seated', 'p17p_solenne', 'harrow', 'lyra_seated']);     // seated in her chair, an animal, a map marker, a winged figure (her wings would be cut as limbs), Harrow (above)
   const models = new Map(), given = new Map(), rigOf = new Map();
   function rigFor(id, sp) {
     if (rigOf.has(id) && rigOf.get(id).src === sp.data) return rigOf.get(id).rig;
